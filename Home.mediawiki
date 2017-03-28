@@ -91,13 +91,13 @@ jQuery.load]&nbsp;yourself.
 |-
 || onCancel
 || event
+|| -
 || Set the callback handler when Cancel is pressed (or the close button)
-| -
+|-
 || size
 || String
 || sm
 || Determines the size of the modal dialog. Values (From smallest to largest) xs sm md lg
-|-
 |}
 
 You can also set these options in the $.fn.messageBox.defaults so that future instances of messageBox use the default options you specified.
