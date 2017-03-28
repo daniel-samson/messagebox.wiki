@@ -92,7 +92,7 @@ jQuery.load]&nbsp;yourself.
 || onCancel
 || event
 || Set the callback handler when Cancel is pressed (or the close button)
-|| -
+| -
 || size
 || String
 || sm
