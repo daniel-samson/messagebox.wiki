@@ -93,13 +93,6 @@ jQuery.load]&nbsp;yourself.
 || event
 || -
 || Set the callback handler when Cancel is pressed (or the close button)
-
-If a remote URL is provided,&nbsp;'''content will be loaded one time'''&nbsp;via jQuery's&nbsp;<tt>load</tt>&nbsp;method and injected into the&nbsp;<tt>.modal-content</tt>&nbsp;div. If you're using the data-api, you may alternatively use the&nbsp;<tt>href</tt>&nbsp;attribute to specify the remote source. An example of this is shown below:
-
-Copy
-
-<a data-toggle="modal" href="remote.html" data-target="#modal">Click me</a>
-|- style="border-top:none;border-bottom:0.05pt solid #dddddd;border-left:0.05pt solid #dddddd;border-right:0.05pt solid #dddddd;padding:0.224cm;"
 || size
 || String
 || sm
