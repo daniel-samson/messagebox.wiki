@@ -1,0 +1,238 @@
+Message Box JS is a JQuery plug-in which dynamically creates bootstrap modal dialogs and provides extended functionality. It essential acts as an abstraction to allow developers to quickly generate modal dialogs. 
+
+== Features ==
+* Adds events 'ok' and 'cancel.
+* Can convert an element into a modal dialog
+* Offers a short hand way to created modal dialogs
+* You can mix and match the model plugin with message box.
+* You can specify the modals, size, title and body in JavaScript.
+
+== The Differences between Message Box and Modal ==
+* Message Box requires that you handle the ok and cancel event correctly. If you don't, then the user may not be able to close a MessageBox.
+* Message Box comes with defaults that you can reuse or replace.
+
+
+== Constructor ==
+
+''Returns: Jquery Object''
+
+
+In order to use Message Box JS you need to construct one.
+
+
+Using shorthand:
+<pre>
+var mb = messageBox(options);
+</pre>
+The shorthand generates a messageBox in the body element.
+
+
+Using custom JQuery selector:
+<pre>
+var mb = $(selector).messsageBox(options);
+</pre>
+
+The select generates turns the selector element into a messageBox.
+
+== Constructor Options ==
+
+
+{| class="wikitable"
+! style"width=30%;"| Name
+! style"width=20%;"| Type
+! style"width=10%;"| Default
+! style"width=30%;"| Description
+|-
+|| backdrop
+|| boolean or the string&nbsp;<tt>'static'</tt>
+|| true
+|| Includes a modal-backdrop element. Alternatively, specify&nbsp;<tt>static</tt>&nbsp;for a backdrop which doesn't close the modal on click.
+|-
+|| keyboard
+|| boolean
+|| true
+|| Closes the modal when escape key is pressed
+|-
+|| show
+|| boolean
+|| true
+|| Shows the modal when initialized.
+|-
+|| remote
+|| path
+|| false
+|| '''This option is deprecated since v3.3.0 and has been removed in v4.'''&nbsp;We recommend instead using client-side templating or a data binding framework, or calling&nbsp;[http://api.jquery.com/load/ 
+jQuery.load]&nbsp;yourself.
+|-
+|| showHeader
+|| boolean
+|| true
+|| Determines if the header is shown
+|-
+|| showFooter
+|| boolean
+|| true
+|| Determines if the footer (buttons) is shown
+|-
+|| headerContent
+|| html
+|| (empty)
+|| Determines what is displayed in the heade
+|-
+|| footerContent
+|| html
+|| (empty)
+|| Determines what is displayed in the footer
+|-
+|| onOK
+|| event
+|| -
+|| Set the callback handler when OK is pressed
+|-
+|| onCancel
+|| event
+|| -
+|| Set the callback handler when Cancel is pressed (or the close button)
+
+If a remote URL is provided,&nbsp;'''content will be loaded one time'''&nbsp;via jQuery's&nbsp;<tt>load</tt>&nbsp;method and injected into the&nbsp;<tt>.modal-content</tt>&nbsp;div. If you're using the data-api, you may alternatively use the&nbsp;<tt>href</tt>&nbsp;attribute to specify the remote source. An example of this is shown below:
+
+Copy
+
+<a data-toggle="modal" href="remote.html" data-target="#modal">Click me</a>
+|- style="border-top:none;border-bottom:0.05pt solid #dddddd;border-left:0.05pt solid #dddddd;border-right:0.05pt solid #dddddd;padding:0.224cm;"
+|| size
+|| String
+|| sm
+||  xs sm md lg
+|-
+|}
+
+You can also set these options in the $.fn.messageBox.defaults so that future instances of messageBox use the default options you specified.
+
+== Passing Bootstrap Modal Constructor Arguments ==
+
+
+Message Box JS uses the same constructor arguments as the Boostrap Modal.
+
+== Accessing Bootstrap Modal Object Directly ==
+
+
+When you need to directly access the bootstrap modal dialog you can do so by accessing the ''modal'' key in the messageBox.
+
+<pre>
+    var mb = messsageBox();
+    mb.modal(options).method();
+</pre>
+
+===Title===
+
+<pre>
+    mb.setTitle();
+    mb.getTitle();
+</pre>
+
+===Body===
+
+<pre>
+    mb.setBody();
+    mb.getBody();
+</pre>
+
+===Headers/Footers===
+
+
+{| class="wikitable"
+|-
+! style"width=50%;"| Name
+! style"width=50%;"| description
+|- 
+|| showHeader()
+|| Shows the header
+|- 
+|| hideHeader()
+|| hides the header
+|- 
+|| showFooter()
+|| show footer
+|- 
+|| hideFooter()
+|| hide the footer
+
+
+|-
+|}
+
+== Displaying Message Box ==
+
+
+<pre>
+mb.show()
+</pre>
+
+== Hiding Message Box ==
+
+<pre>
+mb.hide()
+</pre>
+
+== Removing Message Box ==
+
+<pre>
+mb.remove()
+</pre>
+
+== Events ==
+
+{|  class="wikitable"
+|- 
+! align=center| Name
+! align=center| description
+|-
+|| ok
+|| is triggered when an element with the css class btn-ok is clicked
+|- 
+|| cancel
+|| is triggered when an element with the css class btn-cancel is clicked
+|}
+
+== Typical Usage ==
+
+<pre>
+var mb = messageBox();
+mb.setTitle('example');
+mb.setBody('Hello World');
+mb.show();
+
+mb.on('ok', function() {
+    "use strict";
+    // do somthing
+    mb.remove();
+});
+
+mb.on('cancel', function() {
+
+"use strict";
+
+    // do something
+    mb.remove();
+})
+</pre>
+
+=== Handling Dismiss events ===
+
+<pre>
+    mb.on('click.dismiss.bs.modal', function() {
+        "use strict";
+        mb.remove();
+    });
+
+    mb.on('mouseup.dismiss.bs.modal', function() {
+        "use strict";
+        mb.remove();
+    });
+
+    mb.on('keydown.dismiss.bs.modal',  function() {
+        "use strict";
+        mb.remove();
+    });
+</pre>
