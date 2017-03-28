@@ -103,7 +103,7 @@ Copy
 || size
 || String
 || sm
-||  xs sm md lg
+|| Determines the size of the modal dialog. Values (From smallest to largest) xs sm md lg
 |-
 |}
 
