@@ -1,4 +1,4 @@
-Message Box JS is a JQuery plug-in which dynamically creates bootstrap modal dialogs and provides extended functionality. It essential acts as an abstraction to allow developers to quickly generate modal dialogs. 
+Message Box JS is a JQuery plug-in which dynamically creates bootstrap modal dialogs and provides extended functionality. It is an abstraction to allow developers to quickly generate modal dialogs. 
 
 == Features ==
 * Adds events 'ok' and 'cancel.
