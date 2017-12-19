@@ -32,7 +32,7 @@ Using custom JQuery selector:
 var mb = $(selector).messsageBox(options);
 </pre>
 
-The select generates turns the selector element into a messageBox.
+This converts the selector element into a messageBox.
 
 == Constructor Options ==
 
